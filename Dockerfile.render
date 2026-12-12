@@ -17,7 +17,7 @@ RUN cmake -S backend -B build -DCMAKE_BUILD_TYPE=Release \
 
 FROM debian:trixie-slim
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libssl3t64 nginx gettext-base curl sqlite3 ca-certificates \
+    libssl3t64 nginx gettext-base curl sqlite3 ca-certificates util-linux \
     && rm -rf /var/lib/apt/lists/* \
     && useradd -r -u 10001 biteflow \
     && mkdir -p /data \
@@ -28,6 +28,7 @@ COPY --from=backend-build /app/build/biteflow /app/biteflow
 COPY --from=backend-build /app/database /app/database
 COPY --from=frontend-build /src/dist /srv/biteflow
 COPY deployment/nginx.conf.in /opt/biteflow/nginx.conf.in
+RUN sed -i "s@access_log /dev/stdout concise;@access_log off;@" /opt/biteflow/nginx.conf.in
 COPY deployment/web-start.sh /opt/biteflow/web-start.sh
 COPY deployment/render-start.sh /app/render-start.sh
 
@@ -39,6 +40,6 @@ ENV BITEFLOW_ENV=production \
     BF_WEB_ROOT=/srv/biteflow \
     BF_API_ORIGIN=http://127.0.0.1:8080
 
-USER 10001
+USER 0
 EXPOSE 10000
 CMD ["bash", "/app/render-start.sh"]

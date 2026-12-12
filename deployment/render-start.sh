@@ -1,5 +1,10 @@
 #!/bin/bash
 set -euo pipefail
+if [ "$(id -u)" = 0 ]; then
+    chown -R biteflow /data
+    chmod 750 /data
+    exec setpriv --reuid=10001 --regid="$(id -g biteflow)" --init-groups bash "$0" "$@"
+fi
 
 export BF_WEB_PORT="${PORT:-10000}"
 
