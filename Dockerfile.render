@@ -1,0 +1,44 @@
+FROM node:24-bookworm-slim AS frontend-build
+WORKDIR /src
+COPY frontend/package*.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run typecheck && npm run build
+
+FROM debian:trixie-slim AS backend-build
+RUN apt-get update && apt-get install -y \
+    cmake g++ gcc make libssl-dev ca-certificates
+WORKDIR /app
+COPY backend backend
+COPY database database
+RUN cmake -S backend -B build -DCMAKE_BUILD_TYPE=Release \
+    && cmake --build build --parallel 2 \
+    && ctest --test-dir build --output-on-failure
+
+FROM debian:trixie-slim
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libssl3t64 nginx gettext-base curl sqlite3 ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd -r -u 10001 biteflow \
+    && mkdir -p /data \
+    && chown biteflow /data
+
+WORKDIR /app
+COPY --from=backend-build /app/build/biteflow /app/biteflow
+COPY --from=backend-build /app/database /app/database
+COPY --from=frontend-build /src/dist /srv/biteflow
+COPY deployment/nginx.conf.in /opt/biteflow/nginx.conf.in
+COPY deployment/web-start.sh /opt/biteflow/web-start.sh
+COPY deployment/render-start.sh /app/render-start.sh
+
+ENV BITEFLOW_ENV=production \
+    BITEFLOW_DEMO=0 \
+    BITEFLOW_BIND=127.0.0.1 \
+    BITEFLOW_PORT=8080 \
+    BITEFLOW_DB=/data/biteflow.sqlite \
+    BF_WEB_ROOT=/srv/biteflow \
+    BF_API_ORIGIN=http://127.0.0.1:8080
+
+USER 10001
+EXPOSE 10000
+CMD ["bash", "/app/render-start.sh"]
