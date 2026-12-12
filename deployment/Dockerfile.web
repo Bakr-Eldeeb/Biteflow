@@ -1,0 +1,14 @@
+FROM node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS build
+WORKDIR /src
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run typecheck && npm run build
+FROM nginx:1.30.9-alpine@sha256:f4d899d80aace5e118306956588eb256be0a1bcac97058d98e4788cd1c9082d5
+COPY --from=build /src/dist /srv/biteflow
+COPY deployment/nginx.conf.in /opt/biteflow/nginx.conf.in
+COPY deployment/web-start.sh /opt/biteflow/web-start.sh
+ENV BF_WEB_ROOT=/srv/biteflow BF_API_ORIGIN=http://api:8080 BF_WEB_PORT=8080
+USER 101:101
+EXPOSE 8080 8443
+ENTRYPOINT ["sh","/opt/biteflow/web-start.sh"]

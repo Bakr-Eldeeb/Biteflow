@@ -1,0 +1,20 @@
+classDiagram
+  class ActivityLogger {
+    - ActivityLogger()
+    + getInstance() $
+    + write(event)
+    + read()
+  }
+  class Application
+  class CartCommandInvoker {
+    + execute(command, cart, save)
+    + undo(cart, save)
+  }
+  class FoodCreator {
+    + prepare(MenuData)
+    ~ createFood(MenuData)*
+  }
+  Application ..> ActivityLogger : getInstance
+  FoodCreator ..> ActivityLogger : trace
+  CartCommandInvoker ..> ActivityLogger : indirect via commands
+  ActivityLogger --> ActivityLogger : function-local instance

@@ -1,0 +1,20 @@
+digraph G {
+graph [bgcolor="#fff1dd" dpi=135 pad=.15 ranksep=.55 nodesep=.20];
+node [shape=record style=filled fillcolor="#fffaf2" color="#9a512e" fontname="DejaVu Sans" fontsize=10];
+edge [color="#754124" fontcolor="#754124" fontname="DejaVu Sans" fontsize=8];
+  "AddItemCommand" [label="AddItemCommand"];
+  "CartCommandInvoker" [label="{CartCommandInvoker|+ execute(command, cart, save)\l+ undo(cart, save)\l}"];
+  "CartController" [label="CartController"];
+  "Command" [label="{Command|+ execute(cart)*\l+ undo(cart)*\l}"];
+  "RemoveItemCommand" [label="RemoveItemCommand"];
+  "ShoppingCart" [label="ShoppingCart"];
+  "UpdateQuantityCommand" [label="UpdateQuantityCommand"];
+  "CartController" -> "ShoppingCart" [dir=both arrowhead=none arrowtail=diamond label="cart"];
+  "CartController" -> "CartCommandInvoker" [dir=both arrowhead=none arrowtail=diamond label="invoker"];
+  "CartCommandInvoker" -> "Command" [dir=both arrowhead=none arrowtail=diamond label="history"];
+  "CartCommandInvoker" -> "ShoppingCart" [style=dashed arrowhead=open label="execute and undo"];
+  "Command" -> "ShoppingCart" [style=dashed arrowhead=open label="receiver"];
+  "Command" -> "AddItemCommand" [dir=back arrowtail=empty label=""];
+  "Command" -> "RemoveItemCommand" [dir=back arrowtail=empty label=""];
+  "Command" -> "UpdateQuantityCommand" [dir=back arrowtail=empty label=""];
+}

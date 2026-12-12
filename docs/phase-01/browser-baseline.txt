@@ -1,0 +1,5 @@
+{
+  "sameHero": false,
+  "sameCategory": false,
+  "observedContextLostMessages": 1
+}

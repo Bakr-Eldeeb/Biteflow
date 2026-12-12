@@ -1,0 +1,44 @@
+name: biteflow
+services:
+  api:
+    build:
+      context: .
+      dockerfile: deployment/Dockerfile.api
+    environment:
+      BITEFLOW_ENV: production
+      BITEFLOW_DEMO: "0"
+      BITEFLOW_DB: /data/biteflow.sqlite
+    volumes:
+      - database:/data
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/health"]
+      interval: 15s
+      timeout: 4s
+      retries: 4
+      start_period: 15s
+  web:
+    build:
+      context: .
+      dockerfile: deployment/Dockerfile.web
+    ports:
+      - "127.0.0.1:${BITEFLOW_HTTP_PORT:-8085}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/api/health"]
+      interval: 15s
+      timeout: 4s
+      retries: 4
+volumes:
+  database:

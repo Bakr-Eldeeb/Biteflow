@@ -1,0 +1,20 @@
+classDiagram
+  class AdminObserver
+  class CustomerObserver
+  class DeliveryObserver
+  class KitchenObserver
+  class Observer {
+    + update(event)*
+  }
+  class Order {
+    + registerObserver(observer)
+    + removeObserver(observer)
+    + notifyObservers()
+  }
+  class Subject
+  Subject <|-- Order
+  Order --> Observer : weak pointers
+  Observer <|-- CustomerObserver
+  Observer <|-- KitchenObserver
+  Observer <|-- DeliveryObserver
+  Observer <|-- AdminObserver

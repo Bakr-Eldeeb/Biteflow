@@ -1,0 +1,63 @@
+{
+  "navigation": {
+    "name": "http://127.0.0.1:5191/",
+    "entryType": "navigation",
+    "startTime": 0,
+    "duration": 86.19999999995343,
+    "initiatorType": "navigation",
+    "deliveryType": "",
+    "nextHopProtocol": "http/1.1",
+    "renderBlockingStatus": "non-blocking",
+    "workerStart": 0,
+    "workerRouterEvaluationStart": 0,
+    "workerCacheLookupStart": 0,
+    "workerMatchedSourceType": "",
+    "workerFinalSourceType": "",
+    "redirectStart": 0,
+    "redirectEnd": 0,
+    "fetchStart": 0.19999999995343387,
+    "domainLookupStart": 1.3999999999068677,
+    "domainLookupEnd": 1.3999999999068677,
+    "connectStart": 1.3999999999068677,
+    "secureConnectionStart": 0,
+    "connectEnd": 1.6999999999534339,
+    "requestStart": 1.8000000000465661,
+    "responseStart": 5.399999999906868,
+    "firstInterimResponseStart": 0,
+    "finalResponseHeadersStart": 5.399999999906868,
+    "responseEnd": 6,
+    "transferSize": 804,
+    "encodedBodySize": 504,
+    "decodedBodySize": 504,
+    "responseStatus": 200,
+    "serverTiming": [],
+    "unloadEventStart": 0,
+    "unloadEventEnd": 0,
+    "domInteractive": 17.899999999906868,
+    "domContentLoadedEventStart": 86,
+    "domContentLoadedEventEnd": 86.10000000009313,
+    "domComplete": 86.19999999995343,
+    "loadEventStart": 86.19999999995343,
+    "loadEventEnd": 86.19999999995343,
+    "type": "navigate",
+    "redirectCount": 0,
+    "activationStart": 0,
+    "criticalCHRestart": 0,
+    "notRestoredReasons": null
+  },
+  "paint": [
+    {
+      "name": "first-paint",
+      "entryType": "paint",
+      "startTime": 52,
+      "duration": 0
+    }
+  ],
+  "resources": [
+    {
+      "name": "index-DOYb-qjn.js",
+      "duration": 27.200000000186265
+    }
+  ],
+  "glb": 0
+}

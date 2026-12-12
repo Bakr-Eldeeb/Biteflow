@@ -1,0 +1,5 @@
+[ 50%] Built target sqlite
+[ 66%] Built target pattern_tests
+[ 83%] Building CXX object CMakeFiles/biteflow.dir/main.cpp.o
+[100%] Linking CXX executable biteflow
+[100%] Built target biteflow

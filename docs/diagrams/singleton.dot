@@ -1,0 +1,13 @@
+digraph G {
+graph [bgcolor="#fff1dd" dpi=135 pad=.15 ranksep=.55 nodesep=.20];
+node [shape=record style=filled fillcolor="#fffaf2" color="#9a512e" fontname="DejaVu Sans" fontsize=10];
+edge [color="#754124" fontcolor="#754124" fontname="DejaVu Sans" fontsize=8];
+  "ActivityLogger" [label="{ActivityLogger|- ActivityLogger()\l+ getInstance() \{static\}\l+ write(event)\l+ read()\l}"];
+  "Application" [label="Application"];
+  "CartCommandInvoker" [label="{CartCommandInvoker|+ execute(command, cart, save)\l+ undo(cart, save)\l}"];
+  "FoodCreator" [label="{FoodCreator|+ prepare(MenuData)\l~ createFood(MenuData)*\l}"];
+  "Application" -> "ActivityLogger" [style=dashed arrowhead=open label="getInstance"];
+  "FoodCreator" -> "ActivityLogger" [style=dashed arrowhead=open label="trace"];
+  "CartCommandInvoker" -> "ActivityLogger" [style=dashed arrowhead=open label="indirect via commands"];
+  "ActivityLogger" -> "ActivityLogger" [arrowhead=open label="function-local instance"];
+}

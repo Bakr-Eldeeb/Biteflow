@@ -1,0 +1,53 @@
+{
+  "model": "models/burger-layered.glb",
+  "axis": "world Y",
+  "space": "normalized model units",
+  "assembled": 0,
+  "exploded": 1,
+  "groups": [
+    {
+      "role": "bottom bun",
+      "nodes": [
+        "Bread2B"
+      ],
+      "rank": 0
+    },
+    {
+      "role": "beef patty",
+      "nodes": [
+        "Patty2"
+      ],
+      "rank": 1
+    },
+    {
+      "role": "cheese",
+      "nodes": [
+        "Cheese2"
+      ],
+      "rank": 2
+    },
+    {
+      "role": "lettuce",
+      "nodes": [
+        "Cabbage2"
+      ],
+      "rank": 3
+    },
+    {
+      "role": "tomato",
+      "nodes": [
+        "Tomato003",
+        "Tomato2A"
+      ],
+      "rank": 4
+    },
+    {
+      "role": "top bun",
+      "nodes": [
+        "Bread2A"
+      ],
+      "rank": 5
+    }
+  ],
+  "notes": "Use the named parent groups, not child mesh fragments. Store original local positions. Convert world displacement into each node parent local coordinates. Original lettuce/tomato partly overlap; explosion order is a visual choice. Fit camera to full animated bounds. No independent smoked beef or sauce mesh."
+}

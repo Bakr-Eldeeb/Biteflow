@@ -1,0 +1,192 @@
+{
+  "units": "relative to burger width",
+  "burger": {
+    "base_order_bottom_to_top": [
+      "bottom-bun",
+      "lettuce",
+      "pickles",
+      "tomato",
+      "beef-patty",
+      "cheddar",
+      "beef-patty-alt",
+      "cheddar-alt",
+      "grilled-onion",
+      "signature-sauce",
+      "top-bun"
+    ],
+    "layers": {
+      "bottom-bun": {
+        "path": "burger/ingredients/bottom-bun.png",
+        "width_ratio": 0.91,
+        "advance_ratio": 0.128
+      },
+      "lettuce": {
+        "path": "burger/ingredients/lettuce.png",
+        "width_ratio": 1.01,
+        "advance_ratio": 0.073
+      },
+      "pickles": {
+        "path": "burger/ingredients/pickles.png",
+        "width_ratio": 0.89,
+        "advance_ratio": 0.038
+      },
+      "tomato": {
+        "path": "burger/ingredients/tomato.png",
+        "width_ratio": 0.95,
+        "advance_ratio": 0.077
+      },
+      "beef-patty": {
+        "path": "burger/ingredients/beef-patty.png",
+        "width_ratio": 0.98,
+        "advance_ratio": 0.123
+      },
+      "cheddar": {
+        "path": "burger/ingredients/cheddar.png",
+        "width_ratio": 1.02,
+        "advance_ratio": 0.049
+      },
+      "beef-patty-alt": {
+        "path": "burger/ingredients/beef-patty-alt.png",
+        "width_ratio": 0.98,
+        "advance_ratio": 0.127
+      },
+      "cheddar-alt": {
+        "path": "burger/ingredients/cheddar-alt.png",
+        "width_ratio": 1.01,
+        "advance_ratio": 0.051
+      },
+      "grilled-onion": {
+        "path": "burger/ingredients/grilled-onion.png",
+        "width_ratio": 0.91,
+        "advance_ratio": 0.059
+      },
+      "signature-sauce": {
+        "path": "burger/ingredients/signature-sauce.png",
+        "width_ratio": 0.86,
+        "advance_ratio": 0.033
+      },
+      "smoked-beef": {
+        "path": "burger/ingredients/smoked-beef.png",
+        "width_ratio": 0.98,
+        "advance_ratio": 0.12
+      },
+      "top-bun": {
+        "path": "burger/ingredients/top-bun.png",
+        "width_ratio": 1,
+        "advance_ratio": 0.28
+      }
+    }
+  },
+  "addons": [
+    {
+      "id": 1,
+      "type": "cheese",
+      "label": "Extra cheese",
+      "burger": "cheddar",
+      "pizza": "extra-cheese",
+      "max_burger": 3,
+      "max_pizza": 3
+    },
+    {
+      "id": 2,
+      "type": "beef",
+      "label": "Extra beef",
+      "burger": "beef-patty-alt",
+      "max_burger": 2,
+      "max_pizza": 0
+    },
+    {
+      "id": 3,
+      "type": "smoked",
+      "label": "Smoked beef",
+      "burger": "smoked-beef",
+      "pizza": "smoked-beef",
+      "max_burger": 3,
+      "max_pizza": 3
+    },
+    {
+      "id": 4,
+      "type": "sauce",
+      "label": "Special sauce",
+      "burger": "signature-sauce",
+      "max_burger": 3,
+      "max_pizza": 0
+    }
+  ],
+  "pizza": {
+    "base": "pizza/bases/06-baked.png",
+    "visual_toppings": [
+      "tomato-sauce",
+      "mozzarella",
+      "pepperoni",
+      "mushroom",
+      "olives",
+      "basil",
+      "bell-pepper",
+      "red-onion",
+      "parmesan"
+    ],
+    "note": "Four fixed baked product photographs, perspective-corrected into circular 2D approximations. Only addon IDs 1 and 3 allowed on pizza. Other toppings require backend implementation. Raw prep assets are draft; no physical baking simulation.",
+    "baked_base_assets": {
+      "5": "pizza/bases/05-baked.png",
+      "6": "pizza/bases/06-baked.png",
+      "7": "pizza/bases/07-baked.png",
+      "8": "pizza/bases/08-baked.png"
+    },
+    "prep_assets": [
+      "pizza/bases/dough-top-approx.png",
+      "pizza/bases/tomato-sauce-top-approx.png"
+    ],
+    "single_piece_folder": "pizza/ingredients/single"
+  },
+  "sequences": {
+    "burger": {
+      "count": 120,
+      "width": 960,
+      "height": 540,
+      "fps": 24,
+      "path_pattern": "sequences/burger/%04d.webp",
+      "rendering": "layered 2D compositing"
+    },
+    "pizza": {
+      "count": 96,
+      "width": 960,
+      "height": 540,
+      "fps": 24,
+      "path_pattern": "sequences/pizza/%04d.webp",
+      "rendering": "photographic 2D topping animation and editorial final reveal"
+    },
+    "pizza-prep-draft": {
+      "count": 96,
+      "width": 960,
+      "height": 540,
+      "fps": 24,
+      "path_pattern": "sequences/pizza-prep-draft/%04d.webp",
+      "rendering": "low-resolution prep storyboard, draft only"
+    },
+    "grill": {
+      "count": 48,
+      "width": 960,
+      "height": 540,
+      "fps": 24,
+      "path_pattern": "sequences/grill/%04d.webp",
+      "rendering": "animated still, not physical simulation"
+    },
+    "oven": {
+      "count": 48,
+      "width": 960,
+      "height": 540,
+      "fps": 24,
+      "path_pattern": "sequences/oven/%04d.webp",
+      "rendering": "animated still, not physical simulation"
+    },
+    "cheese": {
+      "count": 48,
+      "width": 960,
+      "height": 540,
+      "fps": 24,
+      "path_pattern": "sequences/cheese/%04d.webp",
+      "rendering": "animated still, not physical simulation"
+    }
+  }
+}

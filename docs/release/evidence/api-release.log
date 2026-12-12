@@ -1,0 +1,17 @@
+PASS Admin resource matrix, all four roles, unauthenticated access and customer registration role
+PASS Quantity limits, unknown products, duplicate and incompatible extras, server prices
+PASS Separate user carts, compare-and-set quantity and undo after two failed mutations
+PASS Deactivating a cart product blocks adding and checkout without deleting the line
+PASS Stale checkout consent, valid fixed discount, failed wallet payment and four simultaneous retries create one order
+PASS Order ownership, kitchen-only fields and delivery visibility before assignment
+PASS Minimum discount eligibility enforced
+PASS Four concurrent cart requests with one key add one line
+PASS Disabled and re-enabled accounts reject old sessions; expired session rejected
+PASS Server-generated ordered event IDs, request correlation and actual strategy methods
+PERFORMANCE {"build": "local release candidate", "requests": 80, "concurrency": 4, "mix": "40 menu reads + 40 pricing calls", "p50_ms": 2.54, "p95_ms": 3.92, "max_ms": 5.59}
+backup verified: backup.sqlite
+restore verified: restored.sqlite
+PASS Online WAL backup, verified restore with saved order, refusal to overwrite a database
+PASS Session, order, immutable receipt and retry key survive process restart
+PASS Production boot refuses enabled fixtures, imports catalog only and provides one-time admin creation
+PASS 13 release checks

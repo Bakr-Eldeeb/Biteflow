@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor Customer
+  participant App as Application
+  participant Invoker as CartCommandInvoker
+  participant Command as RemoveItemCommand
+  participant Cart as ShoppingCart
+  Customer->>App: Remove line
+  App->>Invoker: execute(command, cart, save)
+  Invoker->>Command: execute(cart)
+  Command->>Cart: Capture and remove customized line
+  Invoker->>App: Persist cart and retain command
+  Customer->>App: Undo
+  App->>Invoker: undo(cart, save)
+  Invoker->>Command: undo(cart)
+  Command->>Cart: Restore prior customized line
+  Invoker->>App: Persist restoration and pop command

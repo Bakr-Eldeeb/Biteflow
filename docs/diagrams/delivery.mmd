@@ -1,0 +1,14 @@
+sequenceDiagram
+  actor Kitchen
+  participant App as Application
+  participant DB as SQLite
+  actor Driver
+  actor Customer
+  Kitchen->>App: Confirm, prepare, mark ready
+  App->>DB: Update order and observer projections
+  Driver->>App: Claim order
+  App->>DB: Insert unique order assignment
+  Driver->>App: Confirm pickup then delivery
+  App->>DB: Record timeline and cash collection
+  Customer->>App: Poll order details and notifications
+  App-->>Customer: Return committed status

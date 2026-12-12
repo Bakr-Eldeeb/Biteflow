@@ -1,0 +1,25 @@
+classDiagram
+  class BaseFood
+  class ExtraBeef
+  class ExtraCheese
+  class FoodDecorator {
+    - wrapped_
+    + cost()
+    + description()
+  }
+  class FoodItem {
+    + cost()*
+    + description()*
+    + station()*
+  }
+  class MenuAddon
+  class SmokedBeef
+  class SpecialSauce
+  FoodItem <|-- FoodDecorator
+  FoodItem <|-- BaseFood
+  FoodDecorator *-- FoodItem : wrapped item
+  FoodDecorator <|-- ExtraCheese
+  FoodDecorator <|-- ExtraBeef
+  FoodDecorator <|-- SmokedBeef
+  FoodDecorator <|-- SpecialSauce
+  FoodDecorator <|-- MenuAddon

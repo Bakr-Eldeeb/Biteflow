@@ -1,0 +1,34 @@
+erDiagram
+  USERS ||--o{ SESSIONS : owns
+  USERS ||--o{ ADDRESSES : owns
+  USERS ||--o| CARTS : owns
+  USERS ||--o{ ORDERS : owns
+  USERS ||--o{ NOTIFICATIONS : owns
+  USERS ||--o{ DELIVERY_ASSIGNMENTS : owns
+  USERS ||--o{ ORDER_STATUS_HISTORY : owns
+  CATEGORIES ||--o{ MENU_ITEMS : owns
+  MENU_ITEMS ||--o{ MENU_ITEM_ADDONS : owns
+  MENU_ITEMS ||--o{ CART_ITEMS : owns
+  MENU_ITEMS ||--o{ ORDER_ITEMS : owns
+  ADDONS ||--o{ MENU_ITEM_ADDONS : owns
+  ADDONS ||--o{ CART_ITEM_ADDONS : owns
+  ADDONS ||--o{ ORDER_ITEM_ADDONS : owns
+  CARTS ||--o{ CART_ITEMS : owns
+  CARTS ||--o{ CART_MUTATIONS : owns
+  CART_ITEMS ||--o{ CART_ITEM_ADDONS : owns
+  ORDERS ||--o| CHECKOUT_RECEIPTS : owns
+  ORDERS ||--o{ ORDER_ITEMS : owns
+  ORDERS ||--o| PAYMENTS : owns
+  ORDERS ||--o| DELIVERY_ASSIGNMENTS : owns
+  ORDERS ||--o{ NOTIFICATIONS : owns
+  ORDERS ||--o{ ORDER_STATUS_HISTORY : owns
+  ORDERS ||--o| KITCHEN_QUEUE : owns
+  ORDERS ||--o| DELIVERY_QUEUE : owns
+  ORDERS ||--o{ ORDER_ACTIVITY : owns
+  ORDER_ITEMS ||--o{ ORDER_ITEM_ADDONS : owns
+  DISCOUNTS {
+    string key PK
+  }
+  SETTINGS {
+    string key PK
+  }

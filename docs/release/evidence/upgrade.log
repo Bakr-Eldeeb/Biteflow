@@ -1,0 +1,2 @@
+PASS Phase 03 database upgrade preserves original account, session, order, customized cart and payment; historical checkout retry remains idempotent
+PASS rejected account edit preserves role and session; committed role change revokes the session and applies kitchen permissions

@@ -1,0 +1,21 @@
+digraph G {
+graph [bgcolor="#fff1dd" dpi=135 pad=.15 ranksep=.55 nodesep=.20];
+node [shape=record style=filled fillcolor="#fffaf2" color="#9a512e" fontname="DejaVu Sans" fontsize=10];
+edge [color="#754124" fontcolor="#754124" fontname="DejaVu Sans" fontsize=8];
+  "BaseFood" [label="BaseFood"];
+  "ExtraBeef" [label="ExtraBeef"];
+  "ExtraCheese" [label="ExtraCheese"];
+  "FoodDecorator" [label="{FoodDecorator|- wrapped_\l+ cost()\l+ description()\l}"];
+  "FoodItem" [label="{FoodItem|+ cost()*\l+ description()*\l+ station()*\l}"];
+  "MenuAddon" [label="MenuAddon"];
+  "SmokedBeef" [label="SmokedBeef"];
+  "SpecialSauce" [label="SpecialSauce"];
+  "FoodItem" -> "FoodDecorator" [dir=back arrowtail=empty label=""];
+  "FoodItem" -> "BaseFood" [dir=back arrowtail=empty label=""];
+  "FoodDecorator" -> "FoodItem" [dir=both arrowhead=none arrowtail=diamond label="wrapped item"];
+  "FoodDecorator" -> "ExtraCheese" [dir=back arrowtail=empty label=""];
+  "FoodDecorator" -> "ExtraBeef" [dir=back arrowtail=empty label=""];
+  "FoodDecorator" -> "SmokedBeef" [dir=back arrowtail=empty label=""];
+  "FoodDecorator" -> "SpecialSauce" [dir=back arrowtail=empty label=""];
+  "FoodDecorator" -> "MenuAddon" [dir=back arrowtail=empty label=""];
+}

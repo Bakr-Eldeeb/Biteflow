@@ -1,0 +1,18 @@
+digraph G {
+graph [bgcolor="#fff1dd" dpi=135 pad=.15 ranksep=.55 nodesep=.20];
+node [shape=record style=filled fillcolor="#fffaf2" color="#9a512e" fontname="DejaVu Sans" fontsize=10];
+edge [color="#754124" fontcolor="#754124" fontname="DejaVu Sans" fontsize=8];
+  "AdminObserver" [label="AdminObserver"];
+  "CustomerObserver" [label="CustomerObserver"];
+  "DeliveryObserver" [label="DeliveryObserver"];
+  "KitchenObserver" [label="KitchenObserver"];
+  "Observer" [label="{Observer|+ update(event)*\l}"];
+  "Order" [label="{Order|+ registerObserver(observer)\l+ removeObserver(observer)\l+ notifyObservers()\l}"];
+  "Subject" [label="Subject"];
+  "Subject" -> "Order" [dir=back arrowtail=empty label=""];
+  "Order" -> "Observer" [arrowhead=open label="weak pointers"];
+  "Observer" -> "CustomerObserver" [dir=back arrowtail=empty label=""];
+  "Observer" -> "KitchenObserver" [dir=back arrowtail=empty label=""];
+  "Observer" -> "DeliveryObserver" [dir=back arrowtail=empty label=""];
+  "Observer" -> "AdminObserver" [dir=back arrowtail=empty label=""];
+}

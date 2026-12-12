@@ -1,0 +1,68 @@
+classDiagram
+  class ActivityLogger {
+    - ActivityLogger()
+    + getInstance() $
+    + write(event)
+    + read()
+  }
+  class Application
+  class CartCommandInvoker {
+    + execute(command, cart, save)
+    + undo(cart, save)
+  }
+  class CartController
+  class Checkout {
+    + payment(strategy)
+    + discount(strategy)
+    + pay(fail)
+    + savings(subtotal)
+  }
+  class Command {
+    + execute(cart)*
+    + undo(cart)*
+  }
+  class Database
+  class DiscountStrategy {
+    + calculateDiscount(subtotal)*
+  }
+  class FoodCreator {
+    + prepare(MenuData)
+    ~ createFood(MenuData)*
+  }
+  class FoodDecorator {
+    - wrapped_
+    + cost()
+    + description()
+  }
+  class FoodItem {
+    + cost()*
+    + description()*
+    + station()*
+  }
+  class Observer {
+    + update(event)*
+  }
+  class Order {
+    + registerObserver(observer)
+    + removeObserver(observer)
+    + notifyObservers()
+  }
+  class PaymentStrategy {
+    + pay(fail)*
+  }
+  class ShoppingCart
+  Application *-- Database : SQLite access
+  Application *-- FoodCreator : factory registry
+  Application *-- CartController : one per customer
+  Application *-- Observer : reaction objects
+  Application ..> Checkout : one per operation
+  Application ..> Order : order event subject
+  Application ..> ActivityLogger : trace
+  FoodCreator ..> FoodItem : creates
+  FoodDecorator *-- FoodItem : wrapper
+  Checkout *-- PaymentStrategy : payment
+  Checkout *-- DiscountStrategy : discount
+  CartController *-- CartCommandInvoker : invoker
+  CartController *-- ShoppingCart : receiver
+  CartCommandInvoker *-- Command : history
+  Order --> Observer : weak pointers

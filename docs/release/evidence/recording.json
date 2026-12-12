@@ -1,0 +1,51 @@
+{
+  "viewport": [
+    1366,
+    820
+  ],
+  "chapters": [
+    {
+      "title": "Double Ember assembly",
+      "elapsedMs": 0
+    },
+    {
+      "title": "Every Layer Matters",
+      "elapsedMs": 4809
+    },
+    {
+      "title": "Food Universe",
+      "elapsedMs": 7452
+    },
+    {
+      "title": "Burger Lab",
+      "elapsedMs": 8981
+    },
+    {
+      "title": "Pizza Lab and oven preview",
+      "elapsedMs": 12639
+    },
+    {
+      "title": "Checkout",
+      "elapsedMs": 16858
+    },
+    {
+      "title": "Kitchen",
+      "elapsedMs": 18132
+    },
+    {
+      "title": "Delivery",
+      "elapsedMs": 19678
+    },
+    {
+      "title": "Delivered order",
+      "elapsedMs": 21275
+    },
+    {
+      "title": "Admin and Developer Studio",
+      "elapsedMs": 21834
+    }
+  ],
+  "pageErrors": [],
+  "httpErrors": [],
+  "console": []
+}

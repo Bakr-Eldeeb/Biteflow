@@ -1,0 +1,399 @@
+[
+  {
+    "id": "burger-layered",
+    "source_archive": "back_yard_burgers_-_classic_burger.zip",
+    "file": "models/burger-layered.glb",
+    "license_file": "licenses/burger-layered.txt",
+    "license": "CC-BY-SA-4.0",
+    "triangles": 46209,
+    "bytes": 6028512,
+    "original_bounds": {
+      "min": [
+        -13.918247890366503,
+        -16.218192521483367,
+        -13.979880693932465
+      ],
+      "max": [
+        14.02798877936085,
+        9.04842571933,
+        15.552891240889357
+      ]
+    },
+    "largest_dimension": 1,
+    "mesh_nodes": [
+      {
+        "index": 6,
+        "name": "Bread2B_Bread2A_0",
+        "bounds": {
+          "min": [
+            -0.47313941155615336,
+            0.0,
+            -0.43298163502409576
+          ],
+          "max": [
+            0.46201490198604284,
+            0.2879229570361113,
+            0.4539956967499265
+          ]
+        }
+      },
+      {
+        "index": 8,
+        "name": "Tomato003_TomatoA_0",
+        "bounds": {
+          "min": [
+            -0.4252134337486674,
+            0.396669369324726,
+            -0.36461574739513775
+          ],
+          "max": [
+            0.02408582399818007,
+            0.453256317878688,
+            0.07903363183482434
+          ]
+        }
+      },
+      {
+        "index": 9,
+        "name": "Tomato003_Tomato_0",
+        "bounds": {
+          "min": [
+            -0.4264771251140149,
+            0.396669369324726,
+            -0.36575074556811443
+          ],
+          "max": [
+            0.025326857716981437,
+            0.453256317878688,
+            0.0804515456758888
+          ]
+        }
+      },
+      {
+        "index": 11,
+        "name": "Tomato2A_TomatoA_0",
+        "bounds": {
+          "min": [
+            -0.22081009152826242,
+            0.3808646108061118,
+            -0.18435169833051607
+          ],
+          "max": [
+            0.3990198893366916,
+            0.4758782831653911,
+            0.44690845315902084
+          ]
+        }
+      },
+      {
+        "index": 12,
+        "name": "Tomato2A_Tomato_0",
+        "bounds": {
+          "min": [
+            -0.22220198283920453,
+            0.3808646108061118,
+            -0.18612056368157828
+          ],
+          "max": [
+            0.4001122293126616,
+            0.4758782831653911,
+            0.4485834014006761
+          ]
+        }
+      },
+      {
+        "index": 14,
+        "name": "Cheese2_Cheese_0",
+        "bounds": {
+          "min": [
+            -0.4581307080084787,
+            0.2553150961950424,
+            -0.4381529984979156
+          ],
+          "max": [
+            0.47313941155615336,
+            0.41733783909508176,
+            0.486051441588773
+          ]
+        }
+      },
+      {
+        "index": 17,
+        "name": "Bread2A_Bread2A_0",
+        "bounds": {
+          "min": [
+            -0.44457109171253617,
+            0.43015486542481146,
+            -0.4516581435807176
+          ],
+          "max": [
+            0.46372330194491906,
+            0.8555450973777956,
+            0.5
+          ]
+        }
+      },
+      {
+        "index": 19,
+        "name": "Patty2_PattyA_0",
+        "bounds": {
+          "min": [
+            -0.44784840265256975,
+            0.22047360392325888,
+            -0.4256663842729832
+          ],
+          "max": [
+            0.43197503750076277,
+            0.391073499018023,
+            0.4658997516178701
+          ]
+        }
+      },
+      {
+        "index": 20,
+        "name": "Patty2_PattyB_0",
+        "bounds": {
+          "min": [
+            -0.45966581078529695,
+            0.22350032714704907,
+            -0.44840409678119914
+          ],
+          "max": [
+            0.45788451329051255,
+            0.37551111951472266,
+            0.4797827818793728
+          ]
+        }
+      },
+      {
+        "index": 23,
+        "name": "Cabbage2_Cabbage2_0",
+        "bounds": {
+          "min": [
+            -0.4236677603652704,
+            0.3107433908931684,
+            -0.5
+          ],
+          "max": [
+            0.4090911063443844,
+            0.5105685397277887,
+            0.49049973415640447
+          ]
+        }
+      }
+    ],
+    "recommended_use": "Real 3D assembly and ingredient inspection; use as actual classic burger, not a double smash photogrammetry scan."
+  },
+  {
+    "id": "burger-scan",
+    "source_archive": "burger.zip",
+    "file": "models/burger-scan.glb",
+    "license_file": "licenses/burger-scan.txt",
+    "license": "CC-BY-4.0",
+    "triangles": 50000,
+    "bytes": 2538324,
+    "original_bounds": {
+      "min": [
+        -0.6308395212983499,
+        0.0004353608677254428,
+        -0.6581272897528008
+      ],
+      "max": [
+        0.6358507465324114,
+        1.0366022950176177,
+        0.6963913648076779
+      ]
+    },
+    "largest_dimension": 1,
+    "mesh_nodes": [
+      {
+        "index": 9,
+        "name": "burger_texture_0",
+        "bounds": {
+          "min": [
+            -0.4675794842566356,
+            0.0,
+            -0.5
+          ],
+          "max": [
+            0.4675794842566356,
+            0.7649705898558578,
+            0.5
+          ]
+        }
+      }
+    ],
+    "recommended_use": "Single-mesh showcase with free rotation; cannot explode into ingredients."
+  },
+  {
+    "id": "pizza-plated",
+    "source_archive": "pizza.zip",
+    "file": "models/pizza-plated.glb",
+    "license_file": "licenses/pizza-plated.txt",
+    "license": "CC-BY-4.0",
+    "triangles": 55336,
+    "bytes": 5522600,
+    "original_bounds": {
+      "min": [
+        -0.33242875704108776,
+        -0.058642064827585466,
+        -0.31907003302789505
+      ],
+      "max": [
+        0.27067726872588516,
+        0.04418834504882226,
+        0.28403599273907787
+      ]
+    },
+    "largest_dimension": 1,
+    "mesh_nodes": [
+      {
+        "index": 4,
+        "name": "pizza_pizza_0",
+        "bounds": {
+          "min": [
+            -0.43336339311083605,
+            0.08199411517241768,
+            -0.43465621740018306
+          ],
+          "max": [
+            0.4566263398237695,
+            0.1705013803263494,
+            0.4246718751263559
+          ]
+        }
+      },
+      {
+        "index": 6,
+        "name": "Tarelka001__0",
+        "bounds": {
+          "min": [
+            -0.5,
+            0.0,
+            -0.5
+          ],
+          "max": [
+            0.5,
+            0.12354899777755012,
+            0.5
+          ]
+        }
+      }
+    ],
+    "recommended_use": "Alternate finished greens pizza showcase; pizza and plate separate."
+  },
+  {
+    "id": "pizza-compact",
+    "source_archive": "pizza (1).zip",
+    "file": "models/pizza-compact.glb",
+    "license_file": "licenses/pizza-compact.txt",
+    "license": "CC-BY-4.0",
+    "triangles": 49288,
+    "bytes": 7195428,
+    "original_bounds": {
+      "min": [
+        -0.3584600248972692,
+        -0.0008624341774246536,
+        -0.35640406994215307
+      ],
+      "max": [
+        0.35564545617447074,
+        0.10639414007226335,
+        0.357701411129533
+      ]
+    },
+    "largest_dimension": 1,
+    "mesh_nodes": [
+      {
+        "index": 4,
+        "name": "Object_2_Material__2.001_0",
+        "bounds": {
+          "min": [
+            -0.5,
+            0.0,
+            -0.4999999999999622
+          ],
+          "max": [
+            0.5,
+            0.11221521004001946,
+            0.4999999999999622
+          ]
+        }
+      },
+      {
+        "index": 6,
+        "name": "piza_low_01:Group259_lambert1_0",
+        "bounds": {
+          "min": [
+            -0.4459276680812032,
+            0.06189855319076278,
+            -0.44573966447807245
+          ],
+          "max": [
+            0.44249986685619447,
+            0.15019710265872174,
+            0.44021498807605697
+          ]
+        }
+      }
+    ],
+    "recommended_use": "Primary finished cheese pizza showcase; two meshes, not individual toppings."
+  },
+  {
+    "id": "pizza-bigboss",
+    "source_archive": "pizza_bigboss_pancho.zip",
+    "file": "models/pizza-bigboss.glb",
+    "license_file": "licenses/pizza-bigboss.txt",
+    "license": "CC-BY-4.0",
+    "triangles": 55939,
+    "bytes": 4465492,
+    "original_bounds": {
+      "min": [
+        -0.34261368542366516,
+        0.0027385800568220757,
+        -0.35153426660836473
+      ],
+      "max": [
+        0.35570039905106304,
+        0.08742235681012964,
+        0.34646403390951125
+      ]
+    },
+    "largest_dimension": 1,
+    "mesh_nodes": [
+      {
+        "index": 4,
+        "name": "decMesh_pizza_0",
+        "bounds": {
+          "min": [
+            -0.5,
+            0.0,
+            -0.499773895469193
+          ],
+          "max": [
+            0.49978974908187346,
+            0.1212688940922718,
+            0.4990817904377447
+          ]
+        }
+      },
+      {
+        "index": 5,
+        "name": "decMesh_pizza_0",
+        "bounds": {
+          "min": [
+            -0.44245773953707535,
+            0.00023854281993270507,
+            -0.43419539159268333
+          ],
+          "max": [
+            0.5,
+            0.11358640357356797,
+            0.499773895469193
+          ]
+        }
+      }
+    ],
+    "recommended_use": "Alternate finished meat pizza showcase; two mesh primitives, not ingredient groups."
+  }
+]

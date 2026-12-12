@@ -1,0 +1,22 @@
+digraph G {
+graph [bgcolor="#fff1dd" dpi=135 pad=.15 ranksep=.55 nodesep=.20];
+node [shape=record style=filled fillcolor="#fffaf2" color="#9a512e" fontname="DejaVu Sans" fontsize=10];
+edge [color="#754124" fontcolor="#754124" fontname="DejaVu Sans" fontsize=8];
+  "CardPayment" [label="CardPayment"];
+  "CashPayment" [label="CashPayment"];
+  "Checkout" [label="{Checkout|+ payment(strategy)\l+ discount(strategy)\l+ pay(fail)\l+ savings(subtotal)\l}"];
+  "DiscountStrategy" [label="{DiscountStrategy|+ calculateDiscount(subtotal)*\l}"];
+  "FixedDiscount" [label="FixedDiscount"];
+  "NoDiscount" [label="NoDiscount"];
+  "PaymentStrategy" [label="{PaymentStrategy|+ pay(fail)*\l}"];
+  "PercentageDiscount" [label="PercentageDiscount"];
+  "WalletPayment" [label="WalletPayment"];
+  "Checkout" -> "PaymentStrategy" [dir=both arrowhead=none arrowtail=diamond label="payment"];
+  "Checkout" -> "DiscountStrategy" [dir=both arrowhead=none arrowtail=diamond label="discount"];
+  "PaymentStrategy" -> "CashPayment" [dir=back arrowtail=empty label=""];
+  "PaymentStrategy" -> "CardPayment" [dir=back arrowtail=empty label=""];
+  "PaymentStrategy" -> "WalletPayment" [dir=back arrowtail=empty label=""];
+  "DiscountStrategy" -> "NoDiscount" [dir=back arrowtail=empty label=""];
+  "DiscountStrategy" -> "PercentageDiscount" [dir=back arrowtail=empty label=""];
+  "DiscountStrategy" -> "FixedDiscount" [dir=back arrowtail=empty label=""];
+}

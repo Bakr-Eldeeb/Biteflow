@@ -1,0 +1,3 @@
+PASS: admin settings write, non-admin denial, card simulation success and cancellation, logout revocation
+PASS: auth, menu/pricing, isolated carts, undo, cart retry keys, immutable snapshots, validated discounts, payment decline, idempotent checkout, RBAC, state validation, concurrent claim, cash collection, tracking, analytics, trace and reorder
+PASS: order, session, customized cart persist after backend restart

@@ -1,0 +1,8 @@
+WhatsApp Video 2026-12-10 at 7.40.05 PM(1).mp4 decoded=572 pts=572 duration-to-last-PTS=19.033s
+Largest separated luma changes (seconds, mean absolute level out of 255): [(0.5, 8.76), (6.7, 8.13), (7.467, 9.13), (10.533, 9.95), (10.933, 12.22), (11.3, 9.4), (11.833, 13.97), (12.9, 7.66), (13.3, 8.23), (13.733, 8.73), (14.1, 12.33), (15.167, 15.33)]
+WhatsApp Video 2026-12-10 at 7.40.07 PM(1).mp4 decoded=336 pts=336 duration-to-last-PTS=11.167s
+Largest separated luma changes (seconds, mean absolute level out of 255): [(0.733, 6.96), (1.467, 10.3), (1.833, 18.18), (2.4, 16.34), (2.967, 12.89), (3.5, 14.42), (3.867, 6.79), (4.267, 2.59), (4.633, 10.55), (5.933, 2.64), (6.3, 16.67), (7.333, 77.77)]
+WhatsApp Video 2026-12-10 at 7.40.20 PM (1)(1).mp4 decoded=403 pts=403 duration-to-last-PTS=13.400s
+Largest separated luma changes (seconds, mean absolute level out of 255): [(0.6, 3.46), (2.4, 2.88), (3.433, 2.75), (3.867, 2.62), (4.233, 3.9), (5.233, 2.54), (5.7, 2.73), (6.133, 3.64), (6.533, 2.71), (6.9, 2.4), (7.433, 2.34), (9.5, 56.6)]
+WhatsApp Video 2026-12-10 at 7.40.20 PM(1).mp4 decoded=571 pts=571 duration-to-last-PTS=19.000s
+Largest separated luma changes (seconds, mean absolute level out of 255): [(0.6, 1.07), (1.7, 0.84), (3.833, 0.98), (4.433, 1.01), (5.367, 1.11), (5.833, 0.75), (9.767, 2.53), (11.333, 2.75), (13.033, 0.94), (13.6, 0.83), (15.167, 132.81), (15.6, 1.46)]

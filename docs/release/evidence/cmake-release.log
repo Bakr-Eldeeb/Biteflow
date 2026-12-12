@@ -1,0 +1,35 @@
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.5.10")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (0.7s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/3908476cf9d1/rc-work/release-build
+[ 16%] Building C object CMakeFiles/sqlite.dir/vendor/sqlite-amalgamation-3550000/sqlite3.c.o
+[ 33%] Building CXX object CMakeFiles/pattern_tests.dir/tests.cpp.o
+[ 50%] Linking CXX executable pattern_tests
+[ 50%] Built target pattern_tests
+[ 66%] Linking C static library libsqlite.a
+[ 66%] Built target sqlite
+[ 83%] Building CXX object CMakeFiles/biteflow.dir/main.cpp.o
+[100%] Linking CXX executable biteflow
+[100%] Built target biteflow
+Test project /workspace/scratch/3908476cf9d1/rc-work/release-build
+    Start 1: patterns
+1/1 Test #1: patterns .........................   Passed    0.00 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.00 sec

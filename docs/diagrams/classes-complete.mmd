@@ -1,0 +1,152 @@
+classDiagram
+  class ActivityLogger {
+    - ActivityLogger()
+    + getInstance() $
+    + write(event)
+    + read()
+  }
+  class Actor
+  class AddItemCommand
+  class AdminObserver
+  class Application
+  class BaseFood
+  class Burger
+  class BurgerCreator
+  class CardPayment
+  class CartCommandInvoker {
+    + execute(command, cart, save)
+    + undo(cart, save)
+  }
+  class CartController
+  class CartLine
+  class CashPayment
+  class Checkout {
+    + payment(strategy)
+    + discount(strategy)
+    + pay(fail)
+    + savings(subtotal)
+  }
+  class Command {
+    + execute(cart)*
+    + undo(cart)*
+  }
+  class CustomerObserver
+  class Database
+  class DeliveryObserver
+  class DiscountStrategy {
+    + calculateDiscount(subtotal)*
+  }
+  class ExtraBeef
+  class ExtraCheese
+  class FixedDiscount
+  class FoodCreator {
+    + prepare(MenuData)
+    ~ createFood(MenuData)*
+  }
+  class FoodDecorator {
+    - wrapped_
+    + cost()
+    + description()
+  }
+  class FoodItem {
+    + cost()*
+    + description()*
+    + station()*
+  }
+  class KitchenObserver
+  class Log
+  class MenuAddon
+  class MenuData
+  class NoDiscount
+  class Observer {
+    + update(event)*
+  }
+  class Order {
+    + registerObserver(observer)
+    + removeObserver(observer)
+    + notifyObservers()
+  }
+  class OrderEvent
+  class PaymentStrategy {
+    + pay(fail)*
+  }
+  class PercentageDiscount
+  class Pizza
+  class PizzaCreator
+  class PricedLine
+  class RemoveItemCommand
+  class Sandwich
+  class SandwichCreator
+  class ShoppingCart
+  class Side
+  class SideCreator
+  class SmokedBeef
+  class SpecialSauce
+  class Subject
+  class UpdateQuantityCommand
+  class WalletPayment
+  FoodItem <|-- BaseFood
+  BaseFood <|-- Burger
+  BaseFood <|-- Pizza
+  BaseFood <|-- Sandwich
+  BaseFood <|-- Side
+  FoodCreator <|-- BurgerCreator
+  FoodCreator <|-- PizzaCreator
+  FoodCreator <|-- SandwichCreator
+  FoodCreator <|-- SideCreator
+  FoodCreator ..> FoodItem : prepare
+  BurgerCreator ..> Burger : creates
+  PizzaCreator ..> Pizza : creates
+  SandwichCreator ..> Sandwich : creates
+  SideCreator ..> Side : creates
+  FoodItem <|-- FoodDecorator
+  FoodDecorator *-- FoodItem : wrapped item
+  FoodDecorator <|-- ExtraCheese
+  FoodDecorator <|-- ExtraBeef
+  FoodDecorator <|-- SmokedBeef
+  FoodDecorator <|-- SpecialSauce
+  FoodDecorator <|-- MenuAddon
+  Checkout *-- PaymentStrategy : payment
+  Checkout *-- DiscountStrategy : discount
+  PaymentStrategy <|-- CashPayment
+  PaymentStrategy <|-- CardPayment
+  PaymentStrategy <|-- WalletPayment
+  DiscountStrategy <|-- NoDiscount
+  DiscountStrategy <|-- PercentageDiscount
+  DiscountStrategy <|-- FixedDiscount
+  Subject <|-- Order
+  Order --> Observer : weak pointers
+  Observer <|-- CustomerObserver
+  Observer <|-- KitchenObserver
+  Observer <|-- DeliveryObserver
+  Observer <|-- AdminObserver
+  CartController *-- ShoppingCart : cart
+  CartController *-- CartCommandInvoker : invoker
+  CartCommandInvoker *-- Command : history
+  CartCommandInvoker ..> ShoppingCart : execute and undo
+  Command ..> ShoppingCart : receiver
+  Command <|-- AddItemCommand
+  Command <|-- RemoveItemCommand
+  Command <|-- UpdateQuantityCommand
+  Application ..> ActivityLogger : getInstance
+  FoodCreator ..> ActivityLogger : trace
+  CartCommandInvoker ..> ActivityLogger : indirect via commands
+  ActivityLogger --> ActivityLogger : function-local instance
+  Application *-- Database : SQLite access
+  Application *-- FoodCreator : factory registry
+  Application *-- CartController : one per customer
+  Application *-- Observer : reaction objects
+  Application ..> Checkout : one per operation
+  Application ..> Order : order event subject
+  Application ..> ActivityLogger : trace
+  FoodCreator ..> FoodItem : creates
+  FoodDecorator *-- FoodItem : wrapper
+  CartController *-- ShoppingCart : receiver
+  Application ..> Actor : authorizes
+  Application ..> PricedLine : prices
+  FoodCreator ..> MenuData : validates
+  BaseFood *-- MenuData : catalog fields
+  Order *-- OrderEvent : event
+  Observer ..> OrderEvent : update argument
+  ShoppingCart *-- CartLine : lines
+  ActivityLogger *-- Log : entries

@@ -1,0 +1,30 @@
+digraph G {
+graph [bgcolor="#fff1dd" dpi=135 pad=.15 ranksep=.55 nodesep=.20];
+node [shape=record style=filled fillcolor="#fffaf2" color="#9a512e" fontname="DejaVu Sans" fontsize=10];
+edge [color="#754124" fontcolor="#754124" fontname="DejaVu Sans" fontsize=8];
+  "BaseFood" [label="BaseFood"];
+  "Burger" [label="Burger"];
+  "BurgerCreator" [label="BurgerCreator"];
+  "FoodCreator" [label="{FoodCreator|+ prepare(MenuData)\l~ createFood(MenuData)*\l}"];
+  "FoodItem" [label="{FoodItem|+ cost()*\l+ description()*\l+ station()*\l}"];
+  "Pizza" [label="Pizza"];
+  "PizzaCreator" [label="PizzaCreator"];
+  "Sandwich" [label="Sandwich"];
+  "SandwichCreator" [label="SandwichCreator"];
+  "Side" [label="Side"];
+  "SideCreator" [label="SideCreator"];
+  "FoodItem" -> "BaseFood" [dir=back arrowtail=empty label=""];
+  "BaseFood" -> "Burger" [dir=back arrowtail=empty label=""];
+  "BaseFood" -> "Pizza" [dir=back arrowtail=empty label=""];
+  "BaseFood" -> "Sandwich" [dir=back arrowtail=empty label=""];
+  "BaseFood" -> "Side" [dir=back arrowtail=empty label=""];
+  "FoodCreator" -> "BurgerCreator" [dir=back arrowtail=empty label=""];
+  "FoodCreator" -> "PizzaCreator" [dir=back arrowtail=empty label=""];
+  "FoodCreator" -> "SandwichCreator" [dir=back arrowtail=empty label=""];
+  "FoodCreator" -> "SideCreator" [dir=back arrowtail=empty label=""];
+  "FoodCreator" -> "FoodItem" [style=dashed arrowhead=open label="prepare"];
+  "BurgerCreator" -> "Burger" [style=dashed arrowhead=open label="creates"];
+  "PizzaCreator" -> "Pizza" [style=dashed arrowhead=open label="creates"];
+  "SandwichCreator" -> "Sandwich" [style=dashed arrowhead=open label="creates"];
+  "SideCreator" -> "Side" [style=dashed arrowhead=open label="creates"];
+}

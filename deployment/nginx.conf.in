@@ -1,0 +1,52 @@
+worker_processes 2;
+pid /tmp/biteflow-nginx.pid;
+error_log stderr warn;
+events { worker_connections 512; }
+http {
+    types {
+        text/html html; text/css css; application/javascript js mjs; application/json json;
+        image/webp webp; image/png png; image/jpeg jpg jpeg; image/svg+xml svg;
+        font/woff2 woff2; font/woff woff; model/gltf-binary glb; text/plain txt;
+    }
+    default_type application/octet-stream;
+    client_body_temp_path /tmp/biteflow-nginx/body;
+    proxy_temp_path /tmp/biteflow-nginx/proxy;
+    fastcgi_temp_path /tmp/biteflow-nginx/fcgi;
+    uwsgi_temp_path /tmp/biteflow-nginx/uwsgi;
+    scgi_temp_path /tmp/biteflow-nginx/scgi;
+    log_format concise '$time_iso8601 $request_method $uri $status $request_time';
+    access_log /dev/stdout concise;
+    server_tokens off;
+    sendfile on;
+    gzip on;
+    gzip_types application/javascript text/css application/json image/svg+xml;
+    client_max_body_size 64k;
+    limit_req_zone $binary_remote_addr zone=authentication:2m rate=12r/m;
+    limit_req_status 429;
+    map $uri $cache_policy {
+        default "no-cache";
+        "~^/assets/[^/]+-[A-Za-z0-9_-]{8,}\.(js|css|woff2?)$" "public, max-age=31536000, immutable";
+        ~^/(food|assets/biteflow|assets/3d|uml)/ "public, max-age=3600";
+        ~^/api/ "no-store";
+    }
+    server {
+        listen ${BF_WEB_PORT};
+        include /tmp/biteflow-nginx/tls/*.conf;
+        root ${BF_WEB_ROOT};
+        add_header Cache-Control $cache_policy always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy strict-origin-when-cross-origin always;
+        add_header X-Frame-Options DENY always;
+        add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" always;
+        proxy_hide_header Cache-Control;
+        proxy_hide_header X-Content-Type-Options;
+        location ~ ^/api/auth/(login|register|demo)$ {
+            limit_req zone=authentication burst=15 nodelay;
+            proxy_pass ${BF_API_ORIGIN};
+        }
+        location /api/ { proxy_pass ${BF_API_ORIGIN}; }
+        location ~ ^/(assets|food|uml)/ { try_files $uri =404; }
+        location / { try_files $uri $uri/ /index.html; }
+    }
+}

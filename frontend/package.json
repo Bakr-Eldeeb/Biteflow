@@ -1,0 +1,36 @@
+{
+  "name": "biteflow",
+  "version": "1.0.0",
+  "description": "BiteFlow customer and operations frontend",
+  "scripts": {
+    "test": "playwright test",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource/barlow-condensed": "5.1.1",
+    "@fontsource/plus-jakarta-sans": "5.1.1",
+    "@fontsource/tajawal": "5.1.1",
+    "@tailwindcss/vite": "4.3.5",
+    "chart.js": "4.4.8",
+    "gsap": "3.12.7",
+    "lucide-react": "0.475.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "react-router-dom": "7.18.7",
+    "tailwindcss": "4.3.5",
+    "three": "0.173.0",
+    "typescript": "5.7.3",
+    "vite": "6.4.6"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.56.1",
+    "@types/node": "22.13.10",
+    "@types/react": "19.0.8",
+    "@types/react-dom": "19.0.3",
+    "@types/three": "0.173.0"
+  }
+}

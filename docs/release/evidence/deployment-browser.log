@@ -1,0 +1,7 @@
+Initial administrator created.
+nginx: the configuration file /tmp/bf-deploy-7v8whbxd/nginx.conf syntax is ok
+nginx: configuration file /tmp/bf-deploy-7v8whbxd/nginx.conf test is successful
+PASS production proxy in Chromium: landing, on-demand GLB, CSP, production login and zero unexpected console/HTTP errors
+ANIMATION {"durationMs":4317,"frames":19,"medianFrameMs":199.9,"p95FrameMs":499.9,"landingGLBRequests":0}
+PASS production HTTPS with verified local certificate, HTTP, same-origin API, 24 real catalog meals, admin bootstrap and login
+PASS SPA deep links, assets and 404s, security headers, hashed bundle caching, protected Studio, demo route off and auth rate limit

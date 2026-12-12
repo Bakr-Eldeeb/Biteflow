@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+**/node_modules
+frontend/dist
+**/test-results
+build
+docs
+**/*.sqlite*
+**/*.db
+**/*.pem

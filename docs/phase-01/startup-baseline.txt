@@ -1,0 +1,3 @@
+Baseline Vite reported port 5793 in use and served the frontend on 5794.
+GET /api/menu returned 404 from the fixture on the original origin.
+POST /api/auth/login returned 404 from the fixture on the original origin.

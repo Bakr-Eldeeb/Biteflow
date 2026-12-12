@@ -1,0 +1,35 @@
+digraph G {
+graph [bgcolor="#fff1dd" dpi=135 pad=.15 ranksep=.55 nodesep=.20];
+node [shape=record style=filled fillcolor="#fffaf2" color="#9a512e" fontname="DejaVu Sans" fontsize=10];
+edge [color="#754124" fontcolor="#754124" fontname="DejaVu Sans" fontsize=8];
+  "ActivityLogger" [label="{ActivityLogger|- ActivityLogger()\l+ getInstance() \{static\}\l+ write(event)\l+ read()\l}"];
+  "Application" [label="Application"];
+  "CartCommandInvoker" [label="{CartCommandInvoker|+ execute(command, cart, save)\l+ undo(cart, save)\l}"];
+  "CartController" [label="CartController"];
+  "Checkout" [label="{Checkout|+ payment(strategy)\l+ discount(strategy)\l+ pay(fail)\l+ savings(subtotal)\l}"];
+  "Command" [label="{Command|+ execute(cart)*\l+ undo(cart)*\l}"];
+  "Database" [label="Database"];
+  "DiscountStrategy" [label="{DiscountStrategy|+ calculateDiscount(subtotal)*\l}"];
+  "FoodCreator" [label="{FoodCreator|+ prepare(MenuData)\l~ createFood(MenuData)*\l}"];
+  "FoodDecorator" [label="{FoodDecorator|- wrapped_\l+ cost()\l+ description()\l}"];
+  "FoodItem" [label="{FoodItem|+ cost()*\l+ description()*\l+ station()*\l}"];
+  "Observer" [label="{Observer|+ update(event)*\l}"];
+  "Order" [label="{Order|+ registerObserver(observer)\l+ removeObserver(observer)\l+ notifyObservers()\l}"];
+  "PaymentStrategy" [label="{PaymentStrategy|+ pay(fail)*\l}"];
+  "ShoppingCart" [label="ShoppingCart"];
+  "Application" -> "Database" [dir=both arrowhead=none arrowtail=diamond label="SQLite access"];
+  "Application" -> "FoodCreator" [dir=both arrowhead=none arrowtail=diamond label="factory registry"];
+  "Application" -> "CartController" [dir=both arrowhead=none arrowtail=diamond label="one per customer"];
+  "Application" -> "Observer" [dir=both arrowhead=none arrowtail=diamond label="reaction objects"];
+  "Application" -> "Checkout" [style=dashed arrowhead=open label="one per operation"];
+  "Application" -> "Order" [style=dashed arrowhead=open label="order event subject"];
+  "Application" -> "ActivityLogger" [style=dashed arrowhead=open label="trace"];
+  "FoodCreator" -> "FoodItem" [style=dashed arrowhead=open label="creates"];
+  "FoodDecorator" -> "FoodItem" [dir=both arrowhead=none arrowtail=diamond label="wrapper"];
+  "Checkout" -> "PaymentStrategy" [dir=both arrowhead=none arrowtail=diamond label="payment"];
+  "Checkout" -> "DiscountStrategy" [dir=both arrowhead=none arrowtail=diamond label="discount"];
+  "CartController" -> "CartCommandInvoker" [dir=both arrowhead=none arrowtail=diamond label="invoker"];
+  "CartController" -> "ShoppingCart" [dir=both arrowhead=none arrowtail=diamond label="receiver"];
+  "CartCommandInvoker" -> "Command" [dir=both arrowhead=none arrowtail=diamond label="history"];
+  "Order" -> "Observer" [arrowhead=open label="weak pointers"];
+}

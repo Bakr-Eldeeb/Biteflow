@@ -1,0 +1,8 @@
+services:
+  web:
+    environment:
+      BF_ENABLE_TLS: "1"
+    ports:
+      - "443:8443"
+    volumes:
+      - "${BITEFLOW_TLS_DIR:?Set the directory containing fullchain.pem and privkey.pem}:/run/biteflow-tls:ro"

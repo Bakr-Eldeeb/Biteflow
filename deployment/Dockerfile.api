@@ -1,0 +1,16 @@
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS build
+RUN apt-get update && apt-get install -y --no-install-recommends cmake g++ gcc make libssl-dev ca-certificates && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY backend backend
+COPY database database
+RUN cmake -S backend -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel 2 && ctest --test-dir build --output-on-failure
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+RUN apt-get update && apt-get install -y --no-install-recommends libssl3t64 curl sqlite3 ca-certificates && rm -rf /var/lib/apt/lists/* && groupadd -g 10001 biteflow && useradd -r -u 10001 -g biteflow biteflow && install -d -o biteflow -g biteflow -m 0750 /data
+WORKDIR /app
+COPY --from=build /app/build/biteflow /app/biteflow
+COPY --from=build /app/database /app/database
+ENV BITEFLOW_ENV=production BITEFLOW_DEMO=0 BITEFLOW_BIND=0.0.0.0 BITEFLOW_PORT=8080 BITEFLOW_DB=/data/biteflow.sqlite
+VOLUME /data
+USER 10001:10001
+EXPOSE 8080
+ENTRYPOINT ["/app/biteflow"]

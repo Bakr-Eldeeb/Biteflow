@@ -1,0 +1,19 @@
+Chromium headless shell 141, one isolated Playwright worker per scenario.
+React production bundle with real C++ API and disposable SQLite.
+Timing shown for the most recent successful execution of each scenario.
+
+PASS register, customize, undo, checkout, prepare, deliver, and inspect logs (13.6s)
+PASS responsive landing, reduced motion and Arabic layout at five widths (8.1s)
+PASS Double Ember drops in order, separates reversibly on scroll and works without a canvas (16.3s)
+PASS maximum burger layers and pizzas use live compatible extras and complete a real cart operation (9.3s)
+PASS finished pizza selection uses a retained GLB canvas and leaves the quote intact (7.7s)
+PASS WebGL retains its canvas across model changes and recovers a lost context (8.5s)
+PASS WebGL unavailable keeps ordering controls and the poster usable (6.9s)
+PASS guest recipe survives registration, cart drawer focus and keyboard, stale pricing and interrupted preview (11.0s)
+PASS six categories, filtered deep links, catalog images, tablet, mobile RTL and keyboard navigation (15.2s)
+PASS two open cart tabs reconcile quantities, checkout and Developer Studio enforce session state (12.0s)
+PASS browser performance sample, reduced-motion entrance, accessible drawer and checkout (9.3s)
+PASS order list and detail support back and forward without stale page data (7.2s)
+
+12 distinct browser scenarios passed.
+An initial keyboard focus failure was reproduced, fixed and rerun. The route-state and checkout cleanup changes received targeted regression checks.

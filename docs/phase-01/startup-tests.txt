@@ -1,0 +1,3 @@
+PASS: occupied frontend and backend ports produce actionable errors
+PASS: invalid SQLite path stops backend and blocks frontend launch
+PASS: alternate ports, direct/proxied API identity, live menu/auth, replayed database and clean SIGTERM shutdown

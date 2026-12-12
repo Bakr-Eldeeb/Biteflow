@@ -1,0 +1,16 @@
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/3908476cf9d1/BiteFlow/build
+[ 33%] Built target sqlite
+[ 66%] Built target pattern_tests
+[ 83%] Building CXX object CMakeFiles/biteflow.dir/main.cpp.o
+[100%] Linking CXX executable biteflow
+[100%] Built target biteflow
+Internal ctest changing into directory: /workspace/scratch/3908476cf9d1/BiteFlow/build
+Test project /workspace/scratch/3908476cf9d1/BiteFlow/build
+    Start 1: patterns
+1/1 Test #1: patterns .........................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.01 sec

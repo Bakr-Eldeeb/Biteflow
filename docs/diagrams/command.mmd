@@ -1,0 +1,22 @@
+classDiagram
+  class AddItemCommand
+  class CartCommandInvoker {
+    + execute(command, cart, save)
+    + undo(cart, save)
+  }
+  class CartController
+  class Command {
+    + execute(cart)*
+    + undo(cart)*
+  }
+  class RemoveItemCommand
+  class ShoppingCart
+  class UpdateQuantityCommand
+  CartController *-- ShoppingCart : cart
+  CartController *-- CartCommandInvoker : invoker
+  CartCommandInvoker *-- Command : history
+  CartCommandInvoker ..> ShoppingCart : execute and undo
+  Command ..> ShoppingCart : receiver
+  Command <|-- AddItemCommand
+  Command <|-- RemoveItemCommand
+  Command <|-- UpdateQuantityCommand

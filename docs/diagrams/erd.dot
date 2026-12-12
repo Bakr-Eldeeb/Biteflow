@@ -1,0 +1,33 @@
+digraph G {
+graph [rankdir=LR bgcolor="#fff1dd" pad=.2];
+node [shape=box style=filled fillcolor="#fffaf2" color="#9a512e" fontname="DejaVu Sans"];
+  users -> sessions;
+  users -> addresses;
+  users -> carts;
+  users -> orders;
+  users -> notifications;
+  users -> delivery_assignments;
+  users -> order_status_history;
+  categories -> menu_items;
+  menu_items -> menu_item_addons;
+  menu_items -> cart_items;
+  menu_items -> order_items;
+  addons -> menu_item_addons;
+  addons -> cart_item_addons;
+  addons -> order_item_addons;
+  carts -> cart_items;
+  carts -> cart_mutations;
+  cart_items -> cart_item_addons;
+  orders -> checkout_receipts;
+  orders -> order_items;
+  orders -> payments;
+  orders -> delivery_assignments;
+  orders -> notifications;
+  orders -> order_status_history;
+  orders -> kitchen_queue;
+  orders -> delivery_queue;
+  orders -> order_activity;
+  order_items -> order_item_addons;
+  discounts;
+  settings;
+}

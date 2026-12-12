@@ -1,0 +1,33 @@
+classDiagram
+  class BaseFood
+  class Burger
+  class BurgerCreator
+  class FoodCreator {
+    + prepare(MenuData)
+    ~ createFood(MenuData)*
+  }
+  class FoodItem {
+    + cost()*
+    + description()*
+    + station()*
+  }
+  class Pizza
+  class PizzaCreator
+  class Sandwich
+  class SandwichCreator
+  class Side
+  class SideCreator
+  FoodItem <|-- BaseFood
+  BaseFood <|-- Burger
+  BaseFood <|-- Pizza
+  BaseFood <|-- Sandwich
+  BaseFood <|-- Side
+  FoodCreator <|-- BurgerCreator
+  FoodCreator <|-- PizzaCreator
+  FoodCreator <|-- SandwichCreator
+  FoodCreator <|-- SideCreator
+  FoodCreator ..> FoodItem : prepare
+  BurgerCreator ..> Burger : creates
+  PizzaCreator ..> Pizza : creates
+  SandwichCreator ..> Sandwich : creates
+  SideCreator ..> Side : creates

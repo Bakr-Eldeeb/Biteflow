@@ -1,0 +1,21 @@
+sequenceDiagram
+  actor Customer
+  participant App as Application
+  participant Checkout
+  participant DB as SQLite
+  participant Order
+  Customer->>App: Submit checkout with retry key and quoted fingerprint
+  App->>DB: BEGIN IMMEDIATE and check retry key
+  App->>Checkout: Reprice cart and verify fingerprint
+  App->>Checkout: Apply validated discount and payment strategy
+  alt Payment succeeds or cash is pending
+    App->>DB: Insert order, receipt, snapshots and payment
+    App->>DB: Clear persisted cart and insert status history
+    App->>Order: notifyObservers()
+    Order->>DB: Write observer projections through callbacks
+    App->>DB: Commit
+    App-->>Customer: Return persisted order
+  else Simulated payment is declined
+    App->>DB: Roll back
+    App-->>Customer: Return payment error
+  end

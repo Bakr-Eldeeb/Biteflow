@@ -1,0 +1,27 @@
+classDiagram
+  class CardPayment
+  class CashPayment
+  class Checkout {
+    + payment(strategy)
+    + discount(strategy)
+    + pay(fail)
+    + savings(subtotal)
+  }
+  class DiscountStrategy {
+    + calculateDiscount(subtotal)*
+  }
+  class FixedDiscount
+  class NoDiscount
+  class PaymentStrategy {
+    + pay(fail)*
+  }
+  class PercentageDiscount
+  class WalletPayment
+  Checkout *-- PaymentStrategy : payment
+  Checkout *-- DiscountStrategy : discount
+  PaymentStrategy <|-- CashPayment
+  PaymentStrategy <|-- CardPayment
+  PaymentStrategy <|-- WalletPayment
+  DiscountStrategy <|-- NoDiscount
+  DiscountStrategy <|-- PercentageDiscount
+  DiscountStrategy <|-- FixedDiscount
