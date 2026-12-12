@@ -7,19 +7,20 @@
 #include "validation.hpp"
 
 namespace bf {
+using namespace std;
 struct PricedLine { Json view; Money unit; };
 
 class Application {
     Database db_;
     bool demoMode_;
-    std::uint64_t requestSequence_ = 0;
-    std::mutex mutex_;
-    std::unordered_map<int,CartController> carts_;
-    const std::string dummySecret_=hashPassword("unusable",randomToken());
-    std::map<std::string,std::unique_ptr<FoodCreator>> creators_;
-    std::vector<std::shared_ptr<Observer>> observers_;
+    uint64_t requestSequence_ = 0;
+    mutex mutex_;
+    unordered_map<int,CartController> carts_;
+    const string dummySecret_=hashPassword("unusable",randomToken());
+    map<string,unique_ptr<FoodCreator>> creators_;
+    vector<shared_ptr<Observer>> observers_;
 
-    std::string bearer(const crow::request& req) {
+    string bearer(const crow::request& req) {
         auto value=req.get_header_value("Authorization");
         require(value.size()==71 && value.substr(0,7)=="Bearer ","Sign in required",401);
         return digest(value.substr(7));
@@ -42,17 +43,17 @@ class Application {
     }
     PricedLine price(const CartLine& line) {
         auto meal=first(db_.run("SELECT m.*,c.kind FROM menu_items m JOIN categories c ON c.id=m.category_id WHERE m.id=?",{line.food}),"Meal not found");
-        auto item=creators_.at(meal["kind"].get<std::string>())->prepare({line.food,meal["name"],meal["price"],meal["active"]==1});
+        auto item=creators_.at(meal["kind"].get<string>())->prepare({line.food,meal["name"],meal["price"],meal["active"]==1});
         Json selected=Json::array();
         auto options=supported(line.food);
         for(const auto& [id,quantity]:line.addons) {
-            auto addon=std::find_if(options.begin(),options.end(),[id](const auto& option){return option["id"]==id;});
+            auto addon=find_if(options.begin(),options.end(),[id](const auto& option){return option["id"]==id;});
             require(addon!=options.end() && quantity>=1 && quantity<=(*addon)["maximum"],"Incompatible addon or quantity");
             auto snapshot=*addon;
             snapshot["quantity"]=quantity;
             selected.push_back(snapshot);
             for(int i=0;i<quantity;++i)
-                item=decorate(std::move(item),snapshot["kind"],snapshot["name"],snapshot["price"]);
+                item=decorate(move(item),snapshot["kind"],snapshot["name"],snapshot["price"]);
         }
         Money unit=item->cost();
         return {{{"id",line.id},{"food",line.food},{"name",meal["name"]},{"arabic",meal["arabic"]},
@@ -79,9 +80,9 @@ class Application {
             CartLine line{row["line"],row["food"],row["quantity"],{}};
             for(const auto& addon:db_.run("SELECT addon,quantity FROM cart_item_addons WHERE user_id=? AND line=?",{id,line.id}))
                 line.addons[addon["addon"].get<int>()]=addon["quantity"];
-            loaded.lines.emplace(line.id,std::move(line));
+            loaded.lines.emplace(line.id,move(line));
         }
-        controller.cart=std::move(loaded);
+        controller.cart=move(loaded);
         controller.loaded=true;
         return controller;
     }
@@ -105,7 +106,7 @@ class Application {
             } catch(const Error&) {
                 if(strict) throw;
                 lines.push_back({{"id",id},{"food",line.food},{"quantity",line.quantity},{"unavailable",true}});
-            } catch(const std::invalid_argument&) {
+            } catch(const invalid_argument&) {
                 if(strict) throw;
                 lines.push_back({{"id",id},{"food",line.food},{"quantity",line.quantity},{"unavailable",true}});
             }
@@ -113,13 +114,13 @@ class Application {
         return {{"lines",lines},{"subtotal",subtotal},{"canUndo",controller.invoker.canUndo()}};
     }
     template<class Mutation>
-    Json mutateCart(const crow::request& req,const Actor& who,const std::string& path,
+    Json mutateCart(const crow::request& req,const Actor& who,const string& path,
                     const Json& body,Mutation apply) {
         who.only("customer");
         auto& controller=cart(who.id);
         auto key=req.get_header_value("Idempotency-Key");
         require(key.size()<=100,"Invalid cart request key");
-        auto signature=key.empty()?std::string{}:digest(std::to_string(static_cast<int>(req.method))+":"+path+":"+body.dump());
+        auto signature=key.empty()?string{}:digest(to_string(static_cast<int>(req.method))+":"+path+":"+body.dump());
         if(!key.empty()) {
             auto previous=db_.run("SELECT signature FROM cart_mutations WHERE user_id=? AND key=? AND created>unixepoch()-86400",{who.id,key});
             if(!previous.empty()) {
@@ -144,13 +145,13 @@ class Application {
         require(!summary["lines"].empty(),"Your cart is empty");
         auto subtotal=summary["subtotal"].get<Money>();
         auto code=stringField(body,"code",40,false);
-        checkout.discount(std::make_unique<NoDiscount>());
+        checkout.discount(make_unique<NoDiscount>());
         if(!code.empty()) {
             auto rows=db_.run("SELECT * FROM discounts WHERE code=? AND active=1 AND minimum<=?",{code,subtotal});
             require(!rows.empty(),"Discount is unavailable for this cart");
             auto& discount=rows[0];
-            if(discount["kind"]=="percent") checkout.discount(std::make_unique<PercentageDiscount>(discount["amount"]));
-            else checkout.discount(std::make_unique<FixedDiscount>(discount["amount"]));
+            if(discount["kind"]=="percent") checkout.discount(make_unique<PercentageDiscount>(discount["amount"]));
+            else checkout.discount(make_unique<FixedDiscount>(discount["amount"]));
         }
         auto fee=first(db_.run("SELECT fee FROM settings WHERE id=1"))["fee"].get<Money>();
         auto savings=checkout.savings(subtotal);
@@ -197,7 +198,7 @@ class Application {
         bool created=false;
         auto& controller=cart(who.id);
         db_.transaction([&]{
-            auto signature=digest(Json::array({address,method,body.value("code",std::string{}),body.value("quoteKey",std::string{})}).dump());
+            auto signature=digest(Json::array({address,method,body.value("code",string{}),body.value("quoteKey",string{})}).dump());
             auto existing=db_.run("SELECT o.id,r.signature FROM orders o LEFT JOIN checkout_receipts r ON r.order_id=o.id WHERE o.user_id=? AND o.request_key=?",{who.id,key});
             if(!existing.empty()) {
                 require(existing[0]["signature"].is_null() || existing[0]["signature"]==signature,"Checkout key belongs to a different request",409);
@@ -206,9 +207,9 @@ class Application {
             Checkout checkout;
             auto summary=quote(controller,body,checkout);
             if(body.contains("quoteKey")) require(summary["quoteKey"]==body["quoteKey"],"Cart changed. Review the updated total.",409);
-            if(method=="cash") checkout.payment(std::make_unique<CashPayment>());
-            else if(method=="card") checkout.payment(std::make_unique<CardPayment>());
-            else if(method=="wallet") checkout.payment(std::make_unique<WalletPayment>());
+            if(method=="cash") checkout.payment(make_unique<CashPayment>());
+            else if(method=="card") checkout.payment(make_unique<CardPayment>());
+            else if(method=="wallet") checkout.payment(make_unique<WalletPayment>());
             else throw Error{400,"Unknown payment method"};
             auto payment=checkout.pay(body.value("fail",false));
             require(payment!=PaymentResult::Failed,"Simulated payment declined",409);
@@ -268,7 +269,7 @@ class Application {
         return first(orders(who,id));
     }
 
-    Json resource(const std::string& name,bool write,const Json& d) {
+    Json resource(const string& name,bool write,const Json& d) {
         if(name=="categories") {
             if(write) {
                 int id=d.value("id",0);
@@ -349,12 +350,12 @@ class Application {
         }
         throw Error{404,"Unknown resource"};
     }
-    static void validateEmail(const std::string& email) {
-        static const std::regex pattern(R"(^[^\s@]+@[^\s@]+\.[^\s@]+$)");
-        require(std::regex_match(email,pattern),"Invalid email");
+    static void validateEmail(const string& email) {
+        static const regex pattern(R"(^[^\s@]+@[^\s@]+\.[^\s@]+$)");
+        require(regex_match(email,pattern),"Invalid email");
     }
     Json stats() {
-        const std::string settled="o.status<>6 AND p.status IN ('paid_simulated','collected')";
+        const string settled="o.status<>6 AND p.status IN ('paid_simulated','collected')";
         auto metrics=first(db_.run("SELECT COUNT(*) AS total,COALESCE(SUM(o.status<5),0) AS active,COALESCE(SUM(o.status=5),0) AS completed,"
             "COALESCE(SUM(CASE WHEN "+settled+" THEN o.total END),0) AS revenue,"
             "COALESCE(ROUND(AVG(CASE WHEN "+settled+" THEN o.total END)),0) AS average,"
@@ -369,13 +370,13 @@ class Application {
             auto count=first(db_.run("SELECT COUNT(*) AS n FROM categories"))["n"];
             if(count!=0) return;
             db_.file(BF_DB_DIR "/seed.sql");
-            for(const std::string role:{"customer","kitchen","delivery","admin"})
+            for(const string role:{"customer","kitchen","delivery","admin"})
                 db_.run("INSERT INTO users(email,name,secret,role) VALUES(?,?,?,?)",
                     {role+"@biteflow.test","Demo "+role,hashPassword("BiteFlowDemo2026!",randomToken()),role});
             auto id=first(db_.run("SELECT id FROM users WHERE role='customer'"))["id"].get<int>();
             for(int day=1;day<=5;++day) {
                 db_.run("INSERT INTO orders(user_id,request_key,status,address,subtotal,savings,fee,total,created) VALUES(?,?,5,'Demo address',?,0,2500,?,datetime('now',?))",
-                    {id,"seed-"+std::to_string(day),14900*day,14900*day+2500,"-"+std::to_string(day)+" days"});
+                    {id,"seed-"+to_string(day),14900*day,14900*day+2500,"-"+to_string(day)+" days"});
                 int order=db_.id();
                 db_.run("INSERT INTO order_items(order_id,food,name,description,unit,quantity) VALUES(?,1,'Classic Flame','Classic Flame',14900,?)",{order,day});
                 db_.run("INSERT INTO payments VALUES(?,'card','paid_simulated')",{order});
@@ -385,31 +386,31 @@ class Application {
     }
 public:
     explicit Application(const char* path,bool demo,bool production=false):db_(path),demoMode_(demo) {
-        creators_.emplace("burger",std::make_unique<BurgerCreator>());
-        creators_.emplace("pizza",std::make_unique<PizzaCreator>());
-        creators_.emplace("sandwich",std::make_unique<SandwichCreator>());
-        creators_.emplace("side",std::make_unique<SideCreator>());
+        creators_.emplace("burger",make_unique<BurgerCreator>());
+        creators_.emplace("pizza",make_unique<PizzaCreator>());
+        creators_.emplace("sandwich",make_unique<SandwichCreator>());
+        creators_.emplace("side",make_unique<SideCreator>());
         db_.file(BF_DB_DIR "/schema.sql");
-        observers_.push_back(std::make_shared<CustomerObserver>([this](const OrderEvent& event){
+        observers_.push_back(make_shared<CustomerObserver>([this](const OrderEvent& event){
             db_.run("INSERT INTO notifications(user_id,order_id,status) VALUES(?,?,?)",{event.customer,event.id,static_cast<int>(event.status)});
             trace("[OBSERVER] CustomerObserver::update");
         }));
-        observers_.push_back(std::make_shared<KitchenObserver>([this](const OrderEvent& event){
+        observers_.push_back(make_shared<KitchenObserver>([this](const OrderEvent& event){
             db_.run("INSERT INTO kitchen_queue VALUES(?,?) ON CONFLICT(order_id) DO UPDATE SET status=excluded.status",{event.id,static_cast<int>(event.status)});
             trace("[OBSERVER] KitchenObserver::update");
         }));
-        observers_.push_back(std::make_shared<DeliveryObserver>([this](const OrderEvent& event){
+        observers_.push_back(make_shared<DeliveryObserver>([this](const OrderEvent& event){
             db_.run("INSERT INTO delivery_queue VALUES(?,?) ON CONFLICT(order_id) DO UPDATE SET status=excluded.status",{event.id,static_cast<int>(event.status)});
             trace("[OBSERVER] DeliveryObserver::update");
         }));
-        observers_.push_back(std::make_shared<AdminObserver>([this](const OrderEvent& event){
+        observers_.push_back(make_shared<AdminObserver>([this](const OrderEvent& event){
             db_.run("INSERT INTO order_activity(order_id,status) VALUES(?,?)",{event.id,static_cast<int>(event.status)});
             trace("[OBSERVER] AdminObserver::update");
         }));
         if(production) {
             require(!demo,"Demo mode cannot run in production");
             for(const auto& row:db_.run("SELECT secret FROM users WHERE active=1 AND email IN ('admin@biteflow.test','customer@biteflow.test','delivery@biteflow.test','kitchen@biteflow.test')")) {
-                auto secret=row["secret"].get<std::string>();
+                auto secret=row["secret"].get<string>();
                 require(hashPassword("BiteFlowDemo2026!",secret.substr(0,64))!=secret,"Active demo credentials in production database");
             }
             db_.transaction([&]{if(first(db_.run("SELECT COUNT(*) AS n FROM categories"))["n"]==0) db_.file(BF_DB_DIR "/seed.sql");});
@@ -418,7 +419,7 @@ public:
         auto& logger=ActivityLogger::getInstance();
         logger.write(&logger==&ActivityLogger::getInstance() ? "[SINGLETON] ActivityLogger::getInstance same instance across calls" : "[SINGLETON] Instance check failed");
     }
-    void bootstrapAdmin(const std::string& email,const std::string& password) {
+    void bootstrapAdmin(const string& email,const string& password) {
         validateEmail(email);
         require(password.size()>=12 && password.size()<=128,"Use 12 to 128 password characters");
         db_.transaction([&]{
@@ -426,8 +427,8 @@ public:
             db_.run("INSERT INTO users(email,name,secret,role) VALUES(?,?,?,'admin')",{email,"Administrator",hashPassword(password,randomToken())});
         });
     }
-    Json dispatch(const crow::request& req,const std::string& path, int& status) {
-        std::lock_guard<std::mutex> lock(mutex_);
+    Json dispatch(const crow::request& req,const string& path, int& status) {
+        lock_guard<mutex> lock(mutex_);
         traceRequest=++requestSequence_;
         const bool get=req.method==crow::HTTPMethod::Get;
         const bool post=req.method==crow::HTTPMethod::Post;
@@ -445,8 +446,8 @@ public:
             for(auto& row:rows) {
                 row["options"]=Json::array();
                 while(next<all.size() && all[next]["food"]==row["id"]) {
-                    auto option=std::move(all[next++]);option.erase("food");
-                    row["options"].push_back(std::move(option));
+                    auto option=move(all[next++]);option.erase("food");
+                    row["options"].push_back(move(option));
                 }
             }
             return {{"categories",resource("categories",false,{})},{"items",rows}};
@@ -477,7 +478,7 @@ public:
         if(post && path=="auth/login") {
             auto email=stringField(body,"email",160),password=stringField(body,"password",128);
             auto rows=db_.run("SELECT id,secret FROM users WHERE email=? AND active=1",{email});
-            auto secret=rows.empty()?dummySecret_:rows[0]["secret"].get<std::string>();
+            auto secret=rows.empty()?dummySecret_:rows[0]["secret"].get<string>();
             auto actual=hashPassword(password,secret.substr(0,64));
             require(actual.size()==secret.size() && CRYPTO_memcmp(actual.data(),secret.data(),secret.size())==0 && !rows.empty(),"Invalid credentials",401);
             trace("[AUTH] Login accepted");
@@ -491,7 +492,7 @@ public:
             profile["addresses"]=db_.run("SELECT id,address FROM addresses WHERE user_id=? ORDER BY id",{who.id});
             return profile;
         }
-        std::smatch match;
+        smatch match;
         if(post && path=="addresses") {
             who.only("customer");
             auto address=stringField(body,"address",400);
@@ -499,9 +500,9 @@ public:
             db_.run("INSERT OR IGNORE INTO addresses(user_id,address) VALUES(?,?)",{who.id,address});
             return {{"ok",true}};
         }
-        if(remove && std::regex_match(path,match,std::regex("addresses/([0-9]{1,9})"))) {
+        if(remove && regex_match(path,match,regex("addresses/([0-9]{1,9})"))) {
             who.only("customer");
-            db_.run("DELETE FROM addresses WHERE id=? AND user_id=?",{std::stoi(match[1]),who.id});
+            db_.run("DELETE FROM addresses WHERE id=? AND user_id=?",{stoi(match[1]),who.id});
             return {{"ok",true}};
         }
         if(path=="cart" && get) { who.only("customer"); return cartView(cart(who.id)); }
@@ -510,11 +511,11 @@ public:
                 require(controller.cart.lines.size()<100,"Cart has reached its item limit");
                 auto line=parseLine(body);
                 price(line);
-                controller.add(std::move(line),save);
+                controller.add(move(line),save);
             });
         }
-        if((patch || remove) && std::regex_match(path,match,std::regex("cart/items/([0-9]{1,9})"))) {
-            int line=std::stoi(match[1]);
+        if((patch || remove) && regex_match(path,match,regex("cart/items/([0-9]{1,9})"))) {
+            int line=stoi(match[1]);
             return mutateCart(req,who,path,body,[&](auto& controller,const auto& save){
                 require(controller.cart.lines.count(line)>0,"Cart item not found",404);
                 if(remove) controller.remove(line,save);
@@ -540,8 +541,8 @@ public:
         }
         if(path=="orders" && get) return orders(who);
         if(path=="orders" && post) { who.only("customer"); return place(who,body); }
-        if(std::regex_match(path,match,std::regex("orders/([0-9]{1,9})(/status|/reorder)?"))) {
-            int id=std::stoi(match[1]);
+        if(regex_match(path,match,regex("orders/([0-9]{1,9})(/status|/reorder)?"))) {
+            int id=stoi(match[1]);
             if(get && !match[2].matched) return first(orders(who,id));
             if(post && match[2]=="/status") return transition(who,id,body);
             if(post && match[2]=="/reorder") {
@@ -549,18 +550,18 @@ public:
                 auto order=first(orders(who,id));
                 auto& controller=cart(who.id);
                 auto candidate=controller.cart;
-                std::vector<CartLine> valid;
+                vector<CartLine> valid;
                 for(const auto& row:order["items"]) {
                     CartLine line{0,row["food"],row["quantity"],{}};
                     for(const auto& extra:row["addons"]) line.addons[extra["addon"].get<int>()]=extra["quantity"];
                     try { price(line); valid.push_back(line); }
-                    catch(const Error&) {} catch(const std::invalid_argument&) {}
+                    catch(const Error&) {} catch(const invalid_argument&) {}
                 }
                 require(!valid.empty(),"No meals from this order are available");
                 require(candidate.lines.size()+valid.size()<=100,"Cart has reached its item limit");
                 for(const auto& line:valid) candidate.add(line);
                 db_.transaction([&]{saveCart(who.id,candidate);});
-                controller.cart=std::move(candidate);
+                controller.cart=move(candidate);
                 controller.invoker.clear();
                 return cartView(controller);
             }

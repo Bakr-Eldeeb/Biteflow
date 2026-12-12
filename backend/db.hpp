@@ -7,37 +7,38 @@
 #include <sstream>
 
 namespace bf {
+using namespace std;
 using Json = nlohmann::json;
 class Database {
     sqlite3* db_ = nullptr;
-    [[noreturn]] void fail() { throw std::runtime_error(sqlite3_errmsg(db_)); }
+    [[noreturn]] void fail() { throw runtime_error(sqlite3_errmsg(db_)); }
 public:
     explicit Database(const char* path) {
         if (sqlite3_open(path,&db_) != SQLITE_OK) fail();
         sqlite3_busy_timeout(db_,5000);
     }
     ~Database() { sqlite3_close(db_); }
-    void script(const std::string& sql) {
+    void script(const string& sql) {
         if (sqlite3_exec(db_,sql.c_str(),nullptr,nullptr,nullptr) != SQLITE_OK) fail();
     }
     void file(const char* path) {
-        std::ifstream stream(path);
-        if (!stream) throw std::runtime_error("Cannot read database script");
-        std::stringstream content;
+        ifstream stream(path);
+        if (!stream) throw runtime_error("Cannot read database script");
+        stringstream content;
         content << stream.rdbuf();
         script(content.str());
     }
-    Json run(const std::string& sql, std::initializer_list<Json> args = {}) {
+    Json run(const string& sql, initializer_list<Json> args = {}) {
         sqlite3_stmt* raw = nullptr;
         if (sqlite3_prepare_v2(db_,sql.c_str(),-1,&raw,nullptr)!=SQLITE_OK) fail();
-        std::unique_ptr<sqlite3_stmt,decltype(&sqlite3_finalize)> statement(raw,sqlite3_finalize);
+        unique_ptr<sqlite3_stmt,decltype(&sqlite3_finalize)> statement(raw,sqlite3_finalize);
         int index=0;
         for (const auto& value: args) {
             ++index;
             int rc;
             if (value.is_null()) rc=sqlite3_bind_null(raw,index);
             else if (value.is_string()) {
-                auto& s=value.get_ref<const std::string&>();
+                auto& s=value.get_ref<const string&>();
                 rc=sqlite3_bind_text(raw,index,s.data(),s.size(),SQLITE_TRANSIENT);
             } else if (value.is_boolean()) rc=sqlite3_bind_int(raw,index,value.get<bool>());
             else rc=sqlite3_bind_int64(raw,index,value.get<long long>());
@@ -56,7 +57,7 @@ public:
                 default: row[key]=nullptr;
                 }
             }
-            result.push_back(std::move(row));
+            result.push_back(move(row));
         }
         if(rc!=SQLITE_DONE) fail();
         return result;
