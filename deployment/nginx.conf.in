@@ -36,9 +36,8 @@ http {
         add_header Cache-Control $cache_policy always;
         add_header X-Content-Type-Options nosniff always;
         add_header Referrer-Policy strict-origin-when-cross-origin always;
-        add_header X-Frame-Options DENY always;
         add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
-        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors https://bakr-eldeeb.github.io https://bakr-eldeeb-portfolio-studio.pluckyfacet4096.chatgpt.site; form-action 'self'" always;
         proxy_hide_header Cache-Control;
         proxy_hide_header X-Content-Type-Options;
         location ~ ^/api/auth/(login|register|demo)$ {
